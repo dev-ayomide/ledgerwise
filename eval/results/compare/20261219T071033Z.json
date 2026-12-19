@@ -1,0 +1,501 @@
+{
+  "run_at": "2026-12-19T07:10:33+00:00",
+  "options": {
+    "rules_only": false,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "no_skill": false,
+    "limit": null,
+    "scenario": [
+      "demo-2026-10-21",
+      "combo-two-part-unat-2026-10-29",
+      "red-herring-2026-10-20"
+    ],
+    "runs": 1,
+    "workers": 3,
+    "max_usd": 2.0
+  },
+  "investigators": {
+    "rules": {
+      "summary": {
+        "attempted": 3,
+        "scored": 3,
+        "not_run": 0,
+        "errors": 0,
+        "fully_correct": 3,
+        "score": 300,
+        "max_score": 300,
+        "held_out_fully_correct": "0/0",
+        "median_seconds": 0.01,
+        "median_queries": 6,
+        "usd": 0,
+        "usd_per_investigation": 0.0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "served_by": []
+      },
+      "results": [
+        {
+          "scenario_id": "red-herring-2026-10-20",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 0,
+          "expected_gap_kobo": 0,
+          "found_codes": [],
+          "expected_codes": [],
+          "unexplained_kobo": 0,
+          "expected_unexplained_kobo": 0,
+          "status": "scored",
+          "seconds": 0.01,
+          "queries": 2
+        },
+        {
+          "scenario_id": "demo-2026-10-21",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 420000000,
+          "expected_gap_kobo": 420000000,
+          "found_codes": [
+            "cutoff_timezone",
+            "duplicate_webhook",
+            "fee_mismatch",
+            "partial_settlement"
+          ],
+          "expected_codes": [
+            "cutoff_timezone",
+            "duplicate_webhook",
+            "fee_mismatch",
+            "partial_settlement"
+          ],
+          "unexplained_kobo": 0,
+          "expected_unexplained_kobo": 0,
+          "status": "scored",
+          "seconds": 0.01,
+          "queries": 9
+        },
+        {
+          "scenario_id": "combo-two-part-unat-2026-10-29",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 42000000,
+          "expected_gap_kobo": 42000000,
+          "found_codes": [
+            "partial_settlement"
+          ],
+          "expected_codes": [
+            "partial_settlement"
+          ],
+          "unexplained_kobo": 12000000,
+          "expected_unexplained_kobo": 12000000,
+          "status": "scored",
+          "seconds": 0.01,
+          "queries": 6
+        }
+      ]
+    },
+    "claude-opus-5-5 (high)": {
+      "summary": {
+        "attempted": 3,
+        "scored": 3,
+        "not_run": 0,
+        "errors": 0,
+        "fully_correct": 3,
+        "score": 300,
+        "max_score": 300,
+        "held_out_fully_correct": "0/0",
+        "median_seconds": 33.24,
+        "median_queries": 5,
+        "usd": 0.3871,
+        "usd_per_investigation": 0.129,
+        "output_tokens": 10389,
+        "cache_read_tokens": 37537,
+        "served_by": [
+          "claude-opus-5-5"
+        ]
+      },
+      "results": [
+        {
+          "scenario_id": "red-herring-2026-10-20",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 0,
+          "expected_gap_kobo": 0,
+          "found_codes": [],
+          "expected_codes": [],
+          "unexplained_kobo": 0,
+          "expected_unexplained_kobo": 0,
+          "status": "scored",
+          "seconds": 23.2,
+          "queries": 4,
+          "claude": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "skill": true,
+            "outcome": "submitted",
+            "turns": 3,
+            "rejections": 0,
+            "sql_errors": 0,
+            "input_tokens": 8,
+            "cache_write_tokens": 7173,
+            "cache_read_tokens": 7850,
+            "output_tokens": 1783,
+            "usd": 0.073127,
+            "served_by": [
+              "claude-opus-5-5"
+            ]
+          },
+          "causes": [],
+          "ruled_out": [
+            {
+              "code": "header_discrepancy",
+              "amount_kobo": 0,
+              "note": "E2: batch_2026-10-20 header total and line_count (12) equal a recount of its own lines and of all value-date 2026-10-20 lines."
+            },
+            {
+              "code": "duplicate_webhook",
+              "amount_kobo": 0,
+              "note": "E4: each of the 12 references has exactly one success transaction and one charge.success webhook (HTTP 200); E3 shows one bank line per payment."
+            },
+            {
+              "code": "cutoff_timezone",
+              "amount_kobo": 0,
+              "note": "E3: all 12 window successes were created before the 20:00 UTC cutoff and were paid on 2026-10-20 at full net."
+            },
+            {
+              "code": "fee_mismatch",
+              "amount_kobo": 0,
+              "note": "E3: every bank line equals the processor net exactly (diff 0); no short lines."
+            },
+            {
+              "code": "partial_settlement",
+              "amount_kobo": 0,
+              "note": "E3: the full outer join leaves no success without a bank line and no unmatched line."
+            },
+            {
+              "code": "stuck_pending",
+              "amount_kobo": 0,
+              "note": "E4: no pending transactions for these references; every bank line matches a success."
+            }
+          ],
+          "sql": [
+            {
+              "id": "E1",
+              "purpose": "Headline numbers: expected processor net vs bank lines for the value date",
+              "sql": "WITH window_tx AS (SELECT id, amount_kobo, fee_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-19 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-20 23:00:00' AS TIMESTAMP)), expected AS (SELECT COALESCE(SUM(amount_kobo - fee_kobo), 0) AS expected_kobo, COUNT(*) AS success_count FROM window_tx), actual AS (SELECT COALESCE(SUM(amount_kobo), 0) AS actual_kobo, COUNT(*) AS line_count FROM bank.settlement_lines WHERE value_date = CAST('2026-10-20' AS DATE)), hooks AS (SELECT COUNT(*) AS webhook_count FROM events.webhook_events WHERE received_at >= CAST('2026-10-19 23:00:00' AS TIMESTAMP) AND received_at < CAST('2026-10-20 23:00:00' AS TIMESTAMP)), tickets AS (SELECT COUNT(*) AS ticket_count FROM support.tickets WHERE created_at >= CAST('2026-10-19 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-20 23:00:00' AS TIMESTAMP)) SELECT expected.expected_kobo, actual.actual_kobo, expected.expected_kobo - actual.actual_kobo AS gap_kobo, expected.success_count, actual.line_count, hooks.webhook_count, tickets.ticket_count FROM expected, actual, hooks, tickets LIMIT 500"
+            },
+            {
+              "id": "E2",
+              "purpose": "Compare the batch header for 2026-10-20 with a recount of its own lines",
+              "sql": "SELECT b.batch_ref, b.total_kobo, b.line_count, b.cutoff_at, (SELECT SUM(amount_kobo) FROM bank.settlement_lines AS l WHERE l.batch_ref = b.batch_ref) AS lines_total, (SELECT COUNT(*) FROM bank.settlement_lines AS l WHERE l.batch_ref = b.batch_ref) AS lines_count, (SELECT SUM(amount_kobo) FROM bank.settlement_lines AS l WHERE l.value_date = CAST('2026-10-20' AS DATE)) AS vd_total, (SELECT COUNT(*) FROM bank.settlement_lines AS l WHERE l.value_date = CAST('2026-10-20' AS DATE)) AS vd_count FROM bank.settlement_batches AS b WHERE b.batch_ref = 'batch_2026-10-20' LIMIT 500"
+            },
+            {
+              "id": "E3",
+              "purpose": "Line-level match of window successes to bank lines (net vs paid)",
+              "sql": "WITH p AS (SELECT id, reference, amount_kobo, fee_kobo, amount_kobo - fee_kobo AS net, created_at, status FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-19 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-20 23:00:00' AS TIMESTAMP)), l AS (SELECT line_id, UPPER(REGEXP_REPLACE(matched_reference, '^REF/', '', 'g')) AS ref, amount_kobo, value_date, narration FROM bank.settlement_lines WHERE value_date = CAST('2026-10-20' AS DATE)) SELECT p.reference, p.net, p.created_at, l.line_id, l.ref, l.amount_kobo AS paid, l.amount_kobo - p.net AS diff, l.narration FROM p FULL OUTER JOIN l ON UPPER(p.reference) = l.ref ORDER BY 1 NULLS FIRST LIMIT 500"
+            },
+            {
+              "id": "E4",
+              "purpose": "Check webhooks for duplicate successes and non-success processor rows for these references, plus the ticket",
+              "sql": "SELECT 'webhook' AS src, transaction_reference AS ref, event_type AS info, CAST(COUNT(*) AS TEXT) AS n, CAST(MAX(http_status) AS TEXT) AS extra FROM events.webhook_events WHERE transaction_reference LIKE 'LW-20261020-%' GROUP BY 1, 2, 3 UNION ALL SELECT 'txn', reference, status, CAST(COUNT(*) AS TEXT), CAST(MIN(created_at) AS TEXT) FROM processor.transactions WHERE reference LIKE 'LW-20261020-%' GROUP BY 1, 2, 3 UNION ALL SELECT 'ticket', transaction_reference, subject, status, body FROM support.tickets WHERE transaction_reference LIKE 'LW-20261020-%' OR CAST(created_at AS DATE) BETWEEN CAST('2026-10-19' AS DATE) AND CAST('2026-10-21' AS DATE) ORDER BY 1 NULLS FIRST, 2 NULLS FIRST LIMIT 500"
+            }
+          ],
+          "run": 1
+        },
+        {
+          "scenario_id": "demo-2026-10-21",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 420000000,
+          "expected_gap_kobo": 420000000,
+          "found_codes": [
+            "cutoff_timezone",
+            "duplicate_webhook",
+            "fee_mismatch",
+            "partial_settlement"
+          ],
+          "expected_codes": [
+            "cutoff_timezone",
+            "duplicate_webhook",
+            "fee_mismatch",
+            "partial_settlement"
+          ],
+          "unexplained_kobo": 0,
+          "expected_unexplained_kobo": 0,
+          "status": "scored",
+          "seconds": 54.43,
+          "queries": 11,
+          "claude": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "skill": true,
+            "outcome": "submitted",
+            "turns": 3,
+            "rejections": 0,
+            "sql_errors": 0,
+            "input_tokens": 8,
+            "cache_write_tokens": 15515,
+            "cache_read_tokens": 10445,
+            "output_tokens": 5517,
+            "usd": 0.19003599999999998,
+            "served_by": [
+              "claude-opus-5-5"
+            ]
+          },
+          "causes": [
+            {
+              "code": "duplicate_webhook",
+              "amount_kobo": 70000000,
+              "summary": "Reference LW-20261021-0012 shows up as two successful transactions 40 seconds apart, txn_1ca20b207441 and txn_8665970048cd. The bank paid one line for it. E3 holds the second, extra success.",
+              "sql_used": "WITH t AS (SELECT id, reference, amount_kobo - fee_kobo AS net_kobo, created_at, ROW_NUMBER() OVER (PARTITION BY UPPER(reference) ORDER BY created_at NULLS FIRST) AS rn, COUNT(*) OVER (PARTITION BY UPPER(reference)) AS n FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT t.id, t.reference, t.created_at, t.net_kobo AS dup_kobo, (SELECT COUNT(*) FROM bank.settlement_lines AS b WHERE UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) AS bank_lines FROM t WHERE n > 1 AND rn > 1 LIMIT 500",
+              "evidence_ids": [
+                "E3",
+                "E4"
+              ],
+              "survived_falsification": true,
+              "falsification_note": "Both webhooks carry the same reference and event type. They are numbered attempt 1 and attempt 2, 40 seconds apart, so they look like a redelivery of one payment, not two separate payments. The payload hashes differ, which is consistent with a retry carrying a new delivery timestamp. The bank shows only one line for the reference.",
+              "confidence": "high"
+            },
+            {
+              "code": "fee_mismatch",
+              "amount_kobo": 20000000,
+              "summary": "On 20 payments created between 13:00 and 13:19 UTC, the bank kept 2.5% of the payment amount. The processor recorded a 1.5% fee, so each bank line falls short of the processor net.",
+              "sql_used": "WITH t AS (SELECT id, reference, amount_kobo, fee_kobo, amount_kobo - fee_kobo AS net_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT t.id, t.reference, t.amount_kobo, t.fee_kobo, b.line_id, b.amount_kobo AS bank_kobo, t.net_kobo - b.amount_kobo AS shortfall_kobo, CAST((t.amount_kobo - b.amount_kobo) AS DOUBLE) / t.amount_kobo AS bank_fee_rate, CAST(t.fee_kobo AS DOUBLE) / t.amount_kobo AS processor_fee_rate FROM t JOIN bank.settlement_lines AS b ON UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference) WHERE b.value_date = CAST('2026-10-21' AS DATE) AND b.amount_kobo < t.net_kobo LIMIT 500",
+              "evidence_ids": [
+                "E5",
+                "E6"
+              ],
+              "survived_falsification": true,
+              "falsification_note": "Grouping every short line by the bank's implied fee rate gives one group: all 20 lines at 2.5%, or 1 point above the processor's rate. The lines share one rate, so the check did not disprove the cause.",
+              "confidence": "high"
+            },
+            {
+              "code": "partial_settlement",
+              "amount_kobo": 180000000,
+              "summary": "Successful payment LW-20261021-0031 (Northwharf Retail Ltd, created 16:05 UTC, before the cutoff) has no bank line on any value date. A merchant ticket separately reports it as unpaid.",
+              "sql_used": "SELECT t.id, t.reference, t.amount_kobo, t.fee_kobo, t.amount_kobo - t.fee_kobo AS missing_kobo, t.created_at FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP) AND NOT EXISTS(SELECT 1 FROM bank.settlement_lines AS b WHERE UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) LIMIT 500",
+              "evidence_ids": [
+                "E7",
+                "E8"
+              ],
+              "survived_falsification": true,
+              "falsification_note": "I searched every bank line for the same net amount, and every line that matches no processor success. No line has this amount. The only unmatched line is a small 2026-10-15 line for a different, pending reference, so this payment's money is not hiding under another reference.",
+              "confidence": "high"
+            },
+            {
+              "code": "cutoff_timezone",
+              "amount_kobo": 150000000,
+              "summary": "Three successful payments were created between 21:30 and 21:32 UTC. That is after the bank's 20:00 cutoff but inside this value date's processor window, and the bank paid them on value date 2026-10-22.",
+              "sql_used": "SELECT t.id, t.reference, t.created_at, t.amount_kobo - t.fee_kobo AS late_kobo FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-21 20:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP) LIMIT 500",
+              "evidence_ids": [
+                "E9",
+                "E10"
+              ],
+              "survived_falsification": true,
+              "falsification_note": "Each payment has a 2026-10-22 bank line equal to its processor net, with zero difference. So they were paid in full on the next value date, not short.",
+              "confidence": "high"
+            }
+          ],
+          "ruled_out": [
+            {
+              "code": "stuck_pending",
+              "amount_kobo": 0,
+              "note": "The only bank line that matches no processor success is dated 2026-10-15 (reference LW-20261015-0002, pending). It is not part of value date 2026-10-21, and the bank did not pay more than the processor expected for this date."
+            },
+            {
+              "code": "header_discrepancy",
+              "amount_kobo": 0,
+              "note": "A recount of batch_2026-10-21 gives 33 lines totalling exactly the header's total and line count, so the header agrees with its lines."
+            }
+          ],
+          "sql": [
+            {
+              "id": "E1",
+              "purpose": "Headline numbers: expected processor net vs bank lines for the value date",
+              "sql": "WITH window_tx AS (SELECT id, amount_kobo, fee_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)), expected AS (SELECT COALESCE(SUM(amount_kobo - fee_kobo), 0) AS expected_kobo, COUNT(*) AS success_count FROM window_tx), actual AS (SELECT COALESCE(SUM(amount_kobo), 0) AS actual_kobo, COUNT(*) AS line_count FROM bank.settlement_lines WHERE value_date = CAST('2026-10-21' AS DATE)), hooks AS (SELECT COUNT(*) AS webhook_count FROM events.webhook_events WHERE received_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND received_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)), tickets AS (SELECT COUNT(*) AS ticket_count FROM support.tickets WHERE created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT expected.expected_kobo, actual.actual_kobo, expected.expected_kobo - actual.actual_kobo AS gap_kobo, expected.success_count, actual.line_count, hooks.webhook_count, tickets.ticket_count FROM expected, actual, hooks, tickets LIMIT 500"
+            },
+            {
+              "id": "E2",
+              "purpose": "List successes in window and their bank lines (any value date), to find unmatched/short/late/duplicates",
+              "sql": "WITH t AS (SELECT id, reference, amount_kobo, fee_kobo, amount_kobo - fee_kobo AS net_kobo, created_at, status FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)), b AS (SELECT line_id, value_date, amount_kobo AS bank_kobo, UPPER(REGEXP_REPLACE(matched_reference, '^REF/', '', 'g')) AS nref, narration FROM bank.settlement_lines) SELECT t.*, b.line_id, b.value_date, b.bank_kobo, b.narration, COUNT(*) OVER (PARTITION BY b.line_id) AS line_uses FROM t LEFT JOIN b ON b.nref = UPPER(t.reference) WHERE b.line_id IS NULL OR b.value_date <> CAST('2026-10-21' AS DATE) OR b.bank_kobo <> t.net_kobo OR b.line_id IN (SELECT line_id FROM t AS t2 JOIN b AS b2 ON b2.nref = UPPER(t2.reference) GROUP BY line_id HAVING COUNT(*) > 1) ORDER BY t.created_at NULLS FIRST LIMIT 500"
+            },
+            {
+              "id": "E3",
+              "purpose": "Duplicate webhook evidence: the second success row for a reference paid once by the bank (amount = its net)",
+              "sql": "WITH t AS (SELECT id, reference, amount_kobo - fee_kobo AS net_kobo, created_at, ROW_NUMBER() OVER (PARTITION BY UPPER(reference) ORDER BY created_at NULLS FIRST) AS rn, COUNT(*) OVER (PARTITION BY UPPER(reference)) AS n FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT t.id, t.reference, t.created_at, t.net_kobo AS dup_kobo, (SELECT COUNT(*) FROM bank.settlement_lines AS b WHERE UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) AS bank_lines FROM t WHERE n > 1 AND rn > 1 LIMIT 500"
+            },
+            {
+              "id": "E4",
+              "purpose": "Disproof check for duplicate: webhook log for LW-20261021-0012 (retries of one payment vs two payments)",
+              "sql": "SELECT id, transaction_reference, event_type, http_status, attempt, received_at, payload_hash FROM events.webhook_events WHERE UPPER(transaction_reference) = 'LW-20261021-0012' ORDER BY received_at NULLS FIRST LIMIT 500"
+            },
+            {
+              "id": "E5",
+              "purpose": "Fee mismatch evidence: lines on 2026-10-21 paying less than processor net, with shortfall and implied extra rate",
+              "sql": "WITH t AS (SELECT id, reference, amount_kobo, fee_kobo, amount_kobo - fee_kobo AS net_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT t.id, t.reference, t.amount_kobo, t.fee_kobo, b.line_id, b.amount_kobo AS bank_kobo, t.net_kobo - b.amount_kobo AS shortfall_kobo, CAST((t.amount_kobo - b.amount_kobo) AS DOUBLE) / t.amount_kobo AS bank_fee_rate, CAST(t.fee_kobo AS DOUBLE) / t.amount_kobo AS processor_fee_rate FROM t JOIN bank.settlement_lines AS b ON UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference) WHERE b.value_date = CAST('2026-10-21' AS DATE) AND b.amount_kobo < t.net_kobo LIMIT 500"
+            },
+            {
+              "id": "E6",
+              "purpose": "Disproof check for fee mismatch: distinct bank fee rates among short lines (should be one shared rate)",
+              "sql": "WITH t AS (SELECT reference, amount_kobo, amount_kobo - fee_kobo AS net_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP)) SELECT ROUND(CAST((t.amount_kobo - b.amount_kobo) AS DOUBLE) / t.amount_kobo, 6) AS bank_fee_rate, ROUND(CAST((t.net_kobo - b.amount_kobo) AS DOUBLE) / t.amount_kobo, 6) AS excess_rate, COUNT(*) AS lines FROM t JOIN bank.settlement_lines AS b ON UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference) WHERE b.amount_kobo < t.net_kobo GROUP BY 1, 2 LIMIT 500"
+            },
+            {
+              "id": "E7",
+              "purpose": "Partial settlement evidence: window successes with no bank line on any date",
+              "sql": "SELECT t.id, t.reference, t.amount_kobo, t.fee_kobo, t.amount_kobo - t.fee_kobo AS missing_kobo, t.created_at FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-20 23:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP) AND NOT EXISTS(SELECT 1 FROM bank.settlement_lines AS b WHERE UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) LIMIT 500"
+            },
+            {
+              "id": "E8",
+              "purpose": "Disproof check for partial settlement: bank lines (any date) with amount 180000000 or not matching any processor transaction",
+              "sql": "SELECT b.line_id, b.value_date, b.amount_kobo, b.matched_reference, b.narration, (SELECT LISTAGG(t.reference || ':' || t.status, ',') FROM processor.transactions AS t WHERE UPPER(t.reference) = UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g'))) AS proc_match FROM bank.settlement_lines AS b WHERE b.amount_kobo = 180000000 OR NOT EXISTS(SELECT 1 FROM processor.transactions AS t WHERE UPPER(t.reference) = UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) AND t.status = 'success') LIMIT 500"
+            },
+            {
+              "id": "E9",
+              "purpose": "Cutoff evidence: window successes created after 20:00 UTC cutoff, net amount expected but paid later",
+              "sql": "SELECT t.id, t.reference, t.created_at, t.amount_kobo - t.fee_kobo AS late_kobo FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-21 20:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP) LIMIT 500"
+            },
+            {
+              "id": "E10",
+              "purpose": "Disproof check for cutoff: compare later-dated bank lines with processor net for post-cutoff payments",
+              "sql": "SELECT t.reference, t.amount_kobo - t.fee_kobo AS net_kobo, b.line_id, b.value_date, b.amount_kobo AS bank_kobo, (t.amount_kobo - t.fee_kobo) - b.amount_kobo AS diff_kobo FROM processor.transactions AS t LEFT JOIN bank.settlement_lines AS b ON UPPER(REGEXP_REPLACE(b.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference) WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-21 20:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-21 23:00:00' AS TIMESTAMP) LIMIT 500"
+            },
+            {
+              "id": "E11",
+              "purpose": "Header check: batch header vs recount of its own lines for 2026-10-21, plus ticket text",
+              "sql": "SELECT h.batch_ref, h.total_kobo, h.line_count, SUM(l.amount_kobo) AS lines_total, COUNT(l.line_id) AS lines_n, (SELECT LISTAGG(subject || ' | ' || body, ' || ') FROM support.tickets WHERE created_at >= CAST('2026-10-20' AS TIMESTAMP) AND created_at < CAST('2026-10-24' AS TIMESTAMP)) AS tickets FROM bank.settlement_batches AS h LEFT JOIN bank.settlement_lines AS l ON l.batch_ref = h.batch_ref WHERE h.batch_ref = 'batch_2026-10-21' GROUP BY 1, 2, 3 LIMIT 500"
+            }
+          ],
+          "run": 1
+        },
+        {
+          "scenario_id": "combo-two-part-unat-2026-10-29",
+          "gap_correct": true,
+          "causes_found": true,
+          "amounts_correct": true,
+          "unexplained_correct": true,
+          "held_out": false,
+          "score": 100,
+          "gap_kobo": 42000000,
+          "expected_gap_kobo": 42000000,
+          "found_codes": [
+            "partial_settlement"
+          ],
+          "expected_codes": [
+            "partial_settlement"
+          ],
+          "unexplained_kobo": 12000000,
+          "expected_unexplained_kobo": 12000000,
+          "status": "scored",
+          "seconds": 33.24,
+          "queries": 5,
+          "claude": {
+            "model": "claude-opus-5-5",
+            "effort": "high",
+            "skill": true,
+            "outcome": "submitted",
+            "turns": 4,
+            "rejections": 0,
+            "sql_errors": 0,
+            "input_tokens": 10,
+            "cache_write_tokens": 11650,
+            "cache_read_tokens": 19242,
+            "output_tokens": 3089,
+            "usd": 0.1239184,
+            "served_by": [
+              "claude-opus-5-5"
+            ]
+          },
+          "causes": [
+            {
+              "code": "partial_settlement",
+              "amount_kobo": 30000000,
+              "summary": "Payment LW-20261029-0012 succeeded at 16:05 UTC on 2026-10-29, before the 20:00 bank cutoff. The bank has no line for it on any value date. The merchant raised a ticket saying they were not paid for this reference.",
+              "sql_used": "SELECT t.reference, t.created_at, t.amount_kobo, t.fee_kobo, t.amount_kobo - t.fee_kobo AS missing_net_kobo FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP) AND NOT EXISTS(SELECT 1 FROM bank.settlement_lines AS l WHERE UPPER(REGEXP_REPLACE(l.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) LIMIT 500",
+              "evidence_ids": [
+                "E5",
+                "E3"
+              ],
+              "survived_falsification": true,
+              "falsification_note": "Every bank line on every date matches a processor reference, so no line is left unmatched. The two other bank lines with the same net amount belong to LW-20261001-0013 and LW-20261011-0020, which are separate successful payments, so the matching amounts are a coincidence. The payment was created before the cutoff and its webhook shows one successful attempt with HTTP 200, so the cutoff and duplicate-webhook explanations do not apply.",
+              "confidence": "medium"
+            }
+          ],
+          "ruled_out": [
+            {
+              "code": "fee_mismatch",
+              "amount_kobo": 0,
+              "note": "Only one line is short: LW-20261029-0008, whose bank narration says 'PART PAYMENT'. Its shortfall is about 11.9% of the payment amount, which is not a plausible fee rate, and no other short line shares a rate with it. This shortfall is left unexplained."
+            },
+            {
+              "code": "cutoff_timezone",
+              "amount_kobo": 0,
+              "note": "Every success in the window was created before the 20:00 UTC cutoff. The latest was at 16:05."
+            },
+            {
+              "code": "duplicate_webhook",
+              "amount_kobo": 0,
+              "note": "There are 14 successes in the window with 14 distinct references. The webhooks for the two problem references show one HTTP 200 attempt each."
+            },
+            {
+              "code": "stuck_pending",
+              "amount_kobo": 0,
+              "note": "The bank did not pay more than expected. Every bank line for 2026-10-29 matches a successful processor payment."
+            },
+            {
+              "code": "header_discrepancy",
+              "amount_kobo": 0,
+              "note": "The batch_2026-10-29 header shows the same total and line count (13) as a recount of its lines."
+            }
+          ],
+          "sql": [
+            {
+              "id": "E1",
+              "purpose": "Headline numbers: expected processor net vs bank lines for the value date",
+              "sql": "WITH window_tx AS (SELECT id, amount_kobo, fee_kobo FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP)), expected AS (SELECT COALESCE(SUM(amount_kobo - fee_kobo), 0) AS expected_kobo, COUNT(*) AS success_count FROM window_tx), actual AS (SELECT COALESCE(SUM(amount_kobo), 0) AS actual_kobo, COUNT(*) AS line_count FROM bank.settlement_lines WHERE value_date = CAST('2026-10-29' AS DATE)), hooks AS (SELECT COUNT(*) AS webhook_count FROM events.webhook_events WHERE received_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND received_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP)), tickets AS (SELECT COUNT(*) AS ticket_count FROM support.tickets WHERE created_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP)) SELECT expected.expected_kobo, actual.actual_kobo, expected.expected_kobo - actual.actual_kobo AS gap_kobo, expected.success_count, actual.line_count, hooks.webhook_count, tickets.ticket_count FROM expected, actual, hooks, tickets LIMIT 500"
+            },
+            {
+              "id": "E2",
+              "purpose": "List successes in window with their bank lines (any date) matched by normalized reference",
+              "sql": "WITH t AS (SELECT id, reference, amount_kobo, fee_kobo, amount_kobo - fee_kobo AS net_kobo, created_at, status FROM processor.transactions WHERE status = 'success' AND created_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND created_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP)), b AS (SELECT line_id, UPPER(REGEXP_REPLACE(matched_reference, '^REF/', '', 'g')) AS ref, amount_kobo AS bank_kobo, value_date, narration FROM bank.settlement_lines) SELECT t.*, b.line_id, b.bank_kobo, b.value_date, b.narration, t.net_kobo - COALESCE(b.bank_kobo, 0) AS diff_kobo FROM t LEFT JOIN b ON UPPER(t.reference) = b.ref ORDER BY t.created_at NULLS FIRST LIMIT 500"
+            },
+            {
+              "id": "E3",
+              "purpose": "Disproof for partial_settlement of LW-20261029-0012: any bank line (any date) not matching a processor reference, or carrying amount 30000000 / mentioning 0012",
+              "sql": "SELECT l.line_id, l.batch_ref, l.bank_reference, l.matched_reference, l.amount_kobo, l.value_date, l.narration, t.reference AS proc_ref, t.status AS proc_status FROM bank.settlement_lines AS l LEFT JOIN processor.transactions AS t ON UPPER(t.reference) = UPPER(REGEXP_REPLACE(l.matched_reference, '^REF/', '', 'g')) WHERE t.reference IS NULL OR l.amount_kobo = 30000000 OR UPPER(l.narration) LIKE '%0012%' OR UPPER(l.bank_reference) LIKE '%LW-20261029-0012%' ORDER BY l.value_date NULLS FIRST LIMIT 500"
+            },
+            {
+              "id": "E4",
+              "purpose": "Context: tickets, webhooks for the two problem references, and batch header vs lines for 2026-10-29",
+              "sql": "SELECT 'ticket' AS src, transaction_reference AS ref, subject AS a, body AS b, CAST(created_at AS TEXT) AS c FROM support.tickets WHERE created_at >= CAST('2026-10-27' AS TIMESTAMP) AND created_at < CAST('2026-11-03' AS TIMESTAMP) UNION ALL SELECT 'webhook', transaction_reference, event_type || ' http=' || http_status || ' attempt=' || attempt, payload_hash, CAST(received_at AS TEXT) FROM events.webhook_events WHERE UPPER(transaction_reference) IN ('LW-20261029-0008', 'LW-20261029-0012') UNION ALL SELECT 'batch', batch_ref, CAST(total_kobo AS TEXT) || ' lines=' || line_count, CAST((SELECT SUM(amount_kobo) FROM bank.settlement_lines WHERE value_date = CAST('2026-10-29' AS DATE)) AS TEXT) || ' n=' || CAST((SELECT COUNT(*) FROM bank.settlement_lines WHERE value_date = CAST('2026-10-29' AS DATE)) AS TEXT), CAST(cutoff_at AS TEXT) FROM bank.settlement_batches WHERE batch_ref = 'batch_2026-10-29' LIMIT 500"
+            },
+            {
+              "id": "E5",
+              "purpose": "Cause evidence: in-window successes with no bank line on any date (partial_settlement)",
+              "sql": "SELECT t.reference, t.created_at, t.amount_kobo, t.fee_kobo, t.amount_kobo - t.fee_kobo AS missing_net_kobo FROM processor.transactions AS t WHERE t.status = 'success' AND t.created_at >= CAST('2026-10-28 23:00:00' AS TIMESTAMP) AND t.created_at < CAST('2026-10-29 23:00:00' AS TIMESTAMP) AND NOT EXISTS(SELECT 1 FROM bank.settlement_lines AS l WHERE UPPER(REGEXP_REPLACE(l.matched_reference, '^REF/', '', 'g')) = UPPER(t.reference)) LIMIT 500"
+            }
+          ],
+          "run": 1
+        }
+      ]
+    }
+  }
+}

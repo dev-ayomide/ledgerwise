@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+claude = ["anthropic>=2.23"]
 
 [tool.setuptools.packages.find]
 include = ["backend*", "data*"]

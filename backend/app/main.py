@@ -162,12 +162,24 @@ def _save(investigation_id: str, question: str, date: str, engine: str, events: 
     (STORE / f"{investigation_id}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
+def build_investigator(gateway: Any) -> Any:
+    """Rules by default. LEDGERWISE_INVESTIGATOR=claude lets Claude choose the queries (paid API calls)."""
+    wanted = os.environ.get("LEDGERWISE_INVESTIGATOR", "rules").lower()
+    if wanted == "claude":
+        from backend.agent.claude_investigator import ClaudeInvestigator
+
+        return ClaudeInvestigator(gateway)
+    if wanted != "rules":
+        raise ValueError(f"LEDGERWISE_INVESTIGATOR must be rules or claude, not {wanted}")
+    return Investigator(gateway, llm=build_llm(), verifier=build_verifier())
+
+
 def _run(request: InvestigateRequest) -> Iterator[str]:
     investigation_id = uuid.uuid4().hex[:8]
     events: list[Event] = []
     try:
         gateway = get_gateway()
-        investigator = Investigator(gateway, llm=build_llm(), verifier=build_verifier())
+        investigator = build_investigator(gateway)
         with _gateway_lock if _engine_name() == "local" else _NullLock():
             for event in investigator.stream(request.question, request.business_date):
                 if event.type == "investigation_started":
