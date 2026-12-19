@@ -95,3 +95,10 @@ Next:
 
 - Refreshed the rotated Nightshift key. Full runs for 2026-10-21 and 2026-10-28 got PASS from `meterless/fast`, with receipts `rcpt_req_espsi814` and `rcpt_req_g2h6iia3`, routed to `nvidia/nemotron-3.5-bolt-e4b`.
 - Next: video, deck, GitHub push, Cursor evidence. Do not rotate the Nightshift key before recording.
+
+## 2026-12-19 — Claude investigator
+
+- Branch `feat/claude-investigator`: Claude investigator, Skill, blinded data, comparison tool, off-main-thread query timeout. 56 tests pass.
+- Live pilot on 3 scenarios: 300/300, $0.39 in total.
+- Full run: 21/21 fully correct, 5/5 held out, $2.69. The rules score the same, so this eval is saturated.
+- Next: fault types the rules do not cover, then the same run without the Skill. Do not tune on the held-out scenarios.

@@ -55,3 +55,7 @@ Scenarios grew from 8 to 21 (two-fault, three-fault, two more red herrings, two 
 ## 2026-10-27 — Nemotron writes the summary only; Meterless verifies it
 
 Nemotron Ultra gets the report facts and writes the summary. Code-level validation (known evidence ids, numbers present in the facts) runs first and is the real gate. Meterless Nightshift is then asked, as an independent model, to check the summary and answer PASS or FAIL; FAIL falls back to the template. This uses Meterless's documented OpenAI-compatible endpoint. It is not Relay and not replayable skills. If Nightshift has no lane the report says "unavailable" and nothing else changes.
+
+## 2026-12-19 — Claude investigator, after the hackathon
+
+Optional and off by default, so the submitted behaviour is unchanged. It uses the Messages API with our own tool loop, not a hosted agent, because every query must pass the SQL guard and evidence store in this process. Claude points at evidence rows and a column; code adds them up. The comparison uses blinded references and neutral questions because the original eval data named the fault. See `docs/CLAUDE_INVESTIGATOR.md`.

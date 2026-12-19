@@ -42,7 +42,7 @@ class LocalDuckDBGateway:
             return columns, cursor.fetchall()
 
         try:
-            columns, raw_rows = _run_with_timeout(run, self.timeout_seconds)
+            columns, raw_rows = _run_with_timeout(run, self.timeout_seconds, self._connection.interrupt)
         except duckdb.Error as error:
             raise GatewayError(str(error)) from error
         duration_ms = int((time.perf_counter() - started) * 1000)
@@ -140,13 +140,19 @@ def _lock_down_external_access(connection: duckdb.DuckDBPyConnection) -> None:
             return
 
 
-def _run_with_timeout(fn, seconds: int):
+def _run_with_timeout(fn, seconds: int, interrupt):
     if (
         signal is None
         or threading.current_thread() is not threading.main_thread()
         or not hasattr(signal, "SIGALRM")
     ):
-        return fn()
+        # SIGALRM only works on the main thread. Elsewhere, ask DuckDB to stop.
+        timer = threading.Timer(seconds, interrupt)
+        timer.start()
+        try:
+            return fn()
+        finally:
+            timer.cancel()
 
     def handler(signum, frame):  # noqa: ARG001
         raise GatewayError(f"Query exceeded {seconds}s.")

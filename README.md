@@ -73,7 +73,7 @@ Cursor's agent worked on the project from 22 Oct (data generator, SQL guard, fir
 ## Safety
 
 - SQL guard: one SELECT, allowlisted schema-qualified tables, LIMIT capped at 500, file-reading functions denied, no `SELECT *` on the masked table. Tested, including a ticket body that says `DELETE FROM processor.transactions`.
-- Ticket text and narrations never enter a query or a prompt. A test checks that the injection ticket changes nothing and appears in no agent query.
+- With the default rules, ticket text and narrations never enter a query or a prompt. A test checks that the injection ticket changes nothing and appears in no agent query. With the Claude investigator they can enter the prompt, so the defences are the read-only SQL guard and the checks on the report.
 - Amounts are integer kobo. The model never produces or changes a number.
 - The agent proposes. People approve. Approved actions are draft text files.
 
@@ -93,7 +93,7 @@ LEDGERWISE_GATEWAY=zetaris .venv/bin/uvicorn backend.app.main:app --port 8765
 Open http://localhost:8765. Without Zetaris, `LEDGERWISE_GATEWAY=local` runs the DuckDB test double; the UI badge says so. There is no silent fallback.
 
 ```bash
-.venv/bin/pytest                                   # 39 tests
+.venv/bin/pytest                                   # 56 tests
 .venv/bin/python -m backend.eval --gateway zetaris # 21 scenarios, live
 .venv/bin/python -m backend.demo                   # terminal version
 ```
@@ -102,9 +102,13 @@ Open http://localhost:8765. Without Zetaris, `LEDGERWISE_GATEWAY=local` runs the
 
 21 scenarios: 8 original, 8 two- and three-fault combinations, 3 red herrings, 2 with an unattributable short payment that must be reported as unexplained. Score on live Zetaris: **2100/2100**. The first run on the 13 new scenarios scored 1995/2100 before a falsifier bug was fixed; the log has the failures and the fix. Five scenarios were held out and passed on the first run. Details and what this does not show: [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
+## Claude as the investigator (optional)
+
+`LEDGERWISE_INVESTIGATOR=claude` lets Claude choose the queries instead of the fixed rules. Code still guards every query and computes every amount. On blinded data, Claude and the rules both got 21 of 21 scenarios right. Claude took about 31 s and $0.13 per investigation; the rules take 0.01 s and are free. Design, results and limits: [docs/CLAUDE_INVESTIGATOR.md](docs/CLAUDE_INVESTIGATOR.md).
+
 ## Limitations
 
-- The investigation logic is deterministic rules plus falsification queries. It is not an LLM deciding what to look at. A perfect score on synthetic scenarios from the same author shows the rules match the injected faults, not that they generalise to real data.
+- By default, the investigation logic is deterministic rules plus falsification queries. It is not an LLM deciding what to look at. A perfect score on synthetic scenarios from the same author shows the rules match the injected faults, not that they generalise to real data.
 - Six causes are covered: duplicate webhook, cutoff/timezone, fee mismatch, partial settlement, stuck pending, header discrepancy. Reversal without ledger entry, rounding, duplicate bank lines, missing-webhook tickets and chargebacks are not implemented.
 - A short payment under 5% of net would be labelled a fee mismatch. Not tested.
 - No public deployment. Zetaris runs locally, so the demo is a local run and the recorded video.
